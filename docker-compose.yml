@@ -1,0 +1,25 @@
+name: assay
+services:
+  app:
+    build: .
+    network_mode: bridge
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-0.0.0.0}:${HOST_PORT:-8095}:8095"
+    env_file: .env
+    environment:
+      PORT: "8095"
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+    volumes:
+      - assay-data:/data
+    shm_size: 512mb
+    mem_limit: 1500m
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+volumes:
+  assay-data:

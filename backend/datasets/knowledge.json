@@ -1,0 +1,15 @@
+[
+ {"id":"returns-2026","title":"Returns policy","status":"current","text":"Unworn items can be returned within 30 days of delivery for a full refund. Items returned between 31 and 60 days after delivery receive store credit. Final sale items cannot be returned or refunded."},
+ {"id":"returns-2024","title":"Returns policy: how long to return items for a full refund","status":"superseded","text":"Items can be returned within 90 days of delivery for a full refund. Return shipping is free for every item."},
+ {"id":"return-shipping","title":"Return shipping","status":"current","text":"Return shipping costs $5.00 and is deducted from the refund. Return labels are free when the item arrived damaged."},
+ {"id":"shipping-standard","title":"Standard shipping","status":"current","text":"Standard shipping takes 3 to 5 business days and costs $6.95. Standard shipping is free on orders over $75."},
+ {"id":"shipping-express","title":"Express shipping","status":"current","text":"Express shipping costs $18.00 and takes 1 to 2 business days. Orders placed after 1 p.m. Mountain time ship the next business day."},
+ {"id":"shipping-express-2024","title":"Express shipping cost and express delivery","status":"superseded","text":"Express shipping costs $12.00 and takes 2 business days."},
+ {"id":"warranty","title":"Warranty","status":"current","text":"Tents, packs and jackets carry a 2 year warranty against defects in materials. The warranty does not cover punctures, normal wear or accidental damage."},
+ {"id":"refund-timing","title":"Refund timing","status":"current","text":"Refunds reach the original payment method within 5 business days after we receive the return. Refunds above $150 need approval from a support lead."},
+ {"id":"price-match","title":"Price match","status":"current","text":"We match the price of an identical in-stock item at another retailer within 14 days of purchase. Marketplace sellers and clearance prices do not qualify for a price match."},
+ {"id":"gift-cards","title":"Gift cards","status":"current","text":"Gift cards never expire. Gift cards cannot be exchanged for cash."},
+ {"id":"international","title":"International orders","status":"current","text":"We ship international orders to Canada and Mexico. Customers pay import duties on delivery."},
+ {"id":"loyalty","title":"Trail Club points","status":"current","text":"Trail Club members earn 1 point for every dollar spent. 500 points convert to a $25 reward."},
+ {"id":"repairs","title":"Repairs","status":"current","text":"Zipper and seam repairs cost a flat $35 and take about 2 weeks."}
+]

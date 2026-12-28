@@ -1,0 +1,37 @@
+name: quality-gate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      candidate: { description: Release to check, default: 1.5.1 }
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run: { working-directory: backend }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: "*/package-lock.json" }
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm ci && npm run build
+        working-directory: frontend
+      - name: Release gate
+        env:
+          CANDIDATE: ${{ inputs.candidate || '1.5.1' }}
+          DATA_DIR: ":memory:"
+        run: npm run gate -- --candidate "$CANDIDATE"
+      - if: always()
+        run: test ! -f reports/gate.md || cat reports/gate.md >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: gate-report, path: backend/reports, if-no-files-found: ignore }

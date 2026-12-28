@@ -1,0 +1,36 @@
+{
+  "name": "assay-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src test",
+    "test": "vitest run",
+    "gate": "tsx src/cli/gate.ts"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "@langchain/core": "^1.5.7",
+    "@langchain/langgraph": "^1.8.2",
+    "ajv": "^8.21.0",
+    "fastify": "^5.12.10",
+    "playwright": "1.63.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.20.8",
+    "newman": "^6.2.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

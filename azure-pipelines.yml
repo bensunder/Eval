@@ -1,0 +1,21 @@
+trigger: none
+pr: [main]
+pool: { vmImage: ubuntu-latest }
+parameters:
+  - { name: candidate, type: string, default: 1.5.1, values: [1.4.0, 1.5.0, 1.5.1] }
+steps:
+  - task: NodeTool@0
+    inputs: { versionSpec: 22.x }
+  - script: npm ci && npx playwright install --with-deps --only-shell chromium
+    workingDirectory: backend
+  - script: npm run lint && npm run typecheck && npm test
+    workingDirectory: backend
+  - script: npm ci && npm run build
+    workingDirectory: frontend
+  - script: npm run gate -- --candidate ${{ parameters.candidate }}
+    displayName: Release gate
+    workingDirectory: backend
+    env: { DATA_DIR: ":memory:" }
+  - task: PublishTestResults@2
+    condition: always()
+    inputs: { testResultsFormat: JUnit, testResultsFiles: backend/reports/gate.xml, testRunTitle: Release gate }
